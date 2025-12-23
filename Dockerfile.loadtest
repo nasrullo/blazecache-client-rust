@@ -1,0 +1,22 @@
+FROM rust:1.92 AS builder
+
+WORKDIR /app
+# Copy the entire workspace (needed for blazecache dependency)
+# This Dockerfile is in clients/rust, but we need the root workspace
+COPY ../../Cargo.toml ../../Cargo.lock ./
+COPY ../../src ./src
+COPY ../../examples ./examples
+# Build the UDP load test binary
+RUN cargo build --release --example udp_loadtest_large
+
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy the release binary from the builder stage
+COPY --from=builder /app/target/release/examples/udp_loadtest_large /app/udp_loadtest
+
+WORKDIR /app
+CMD ["/app/udp_loadtest"]

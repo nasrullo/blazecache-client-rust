@@ -1,0 +1,16 @@
+[package]
+name = "blazecache-client"
+version = "0.1.0"
+edition = "2021"
+description = "BlazeCache client library for Rust"
+license = "MIT"
+
+[dependencies]
+tokio = { version = "1.0", features = ["full"] }
+fnv = "1.0"
+dashmap = "5.5"
+
+# Note: For development, you may need to add:
+# blazecache = { path = "../blazecache" }
+# Or use published version:
+# blazecache = { version = "0.1.0" }
